@@ -1,7 +1,7 @@
 "use client";
 
 export function LoadingScreen(){
-  return <div className="loading-screen" role="status" aria-label="Loading DBMS by Vineet">
+  return <div className="loading-screen" role="status" aria-label="Loading DATABSE by Vineet">
     <div className="loading-glass">
       <div className="loading-mark" aria-hidden="true">
         <div className="loading-lettering">
