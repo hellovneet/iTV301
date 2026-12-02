@@ -21,12 +21,17 @@ A beginner-first, bilingual course platform based on the official five-unit ITV3
 
 The `.env.example` reserves Firebase client settings. Authentication, cloud database synchronization, roles and durable multi-user course publishing require a Firebase project and are not enabled by this local-first foundation. Never put service account secrets in `NEXT_PUBLIC_*` variables.
 
-## Deploy to Vercel / GitHub
+## Deploy to GitHub Pages
 
-1. Create a GitHub repository and push this project.
-2. Import the repository in Vercel (or run `npx vercel`). Framework detection should select Next.js.
-3. Set any Firebase client variables in Vercel Project Settings → Environment Variables, then redeploy.
-4. Build command: `npm run build`; output is managed by Next.js.
+1. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
+2. Push to `main`; `.github/workflows/deploy.yml` builds the static site and publishes it automatically.
+3. The project site URL is `https://hellovneet.github.io/iTV301/`.
+
+The Pages build sets the `/iTV301` base path, exports static HTML to `out/`, and includes the compressed SQL.js WebAssembly asset. Student progress and course edits remain in browser storage; Firebase credentials are not required for the static site.
+
+## Deploy to Vercel
+
+Import this repository in Vercel (or run `npx vercel`). Framework detection selects Next.js. Add Firebase client settings in Vercel Project Settings only if a future Firebase integration is configured.
 
 ## Source alignment
 
