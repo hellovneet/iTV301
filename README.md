@@ -1,6 +1,6 @@
 # ITV301 — Data Management & Visualization
 
-A beginner-first, bilingual course platform based on the official five-unit ITV301 syllabus and supplied question bank. Lessons and course progress run locally in the browser. SQL practice uses SQL.js (SQLite compiled to WebAssembly). R content is a guided exercise/simulation; this project does not execute R code.
+A beginner-first, bilingual course platform based on the official five-unit ITV301 syllabus and supplied question bank. Lessons and course progress run locally in the browser. SQL practice uses SQL.js (SQLite compiled to WebAssembly); its compressed engine asset is included. R content is a guided exercise/simulation; this project does not execute R code.
 
 ## Run locally
 
