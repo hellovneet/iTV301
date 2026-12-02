@@ -1,1 +1,0 @@
-export default function SiteLogo(){return <svg className="site-logo" viewBox="0 0 40 40" role="img" aria-label="NEON logo"><rect x="1" y="1" width="38" height="38" rx="13" fill="currentColor"/><path d="M11 29V11l18 18V11" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/><circle cx="31" cy="10" r="2" fill="white"/></svg>}
