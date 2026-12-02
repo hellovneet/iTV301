@@ -1,3 +1,4 @@
 import UnitPage from "@/components/UnitPage";
-export function generateStaticParams(){return Array.from({length:5},(_,u)=>Array.from({length:3},(_,l)=>({id:String(u+1),lesson:String(l)}))).flat();}
+import { units } from "@/lib/course";
+export function generateStaticParams(){return units.flatMap((unit)=>unit.lessons.map((_,lesson)=>({id:String(unit.id),lesson:String(lesson)})));}
 export default function Page(){return <UnitPage/>}
