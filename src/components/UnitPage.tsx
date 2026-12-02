@@ -2,17 +2,28 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { units } from "@/lib/course";
+import { useEffect, useState } from "react";
+import { quiz, units } from "@/lib/course";
 import { useProgress } from "@/components/CourseShell";
 
 export default function UnitPage() {
   const params = useParams();
   const unit = units.find((item) => item.id === Number(params.id));
   const { done, toggle } = useProgress();
+  const [answer, setAnswer] = useState<number | null>(null);
+  const [checked, setChecked] = useState(false);
+  const routeLesson = Number(params.lesson || 0);
+  useEffect(() => {
+    setAnswer(null);
+    setChecked(false);
+    if (unit) localStorage.setItem("itv301-last-lesson", JSON.stringify({ unitId: unit.id, lessonIndex: routeLesson }));
+  }, [unit?.id, routeLesson]);
   if (!unit) return <div className="empty">Unit not found.</div>;
 
   const index = Math.min(Math.max(Number(params.lesson || 0), 0), unit.lessons.length - 1);
   const lesson = unit.lessons[index];
+  const unitQuestions = quiz.filter((item) => item.unit === unit.id);
+  const selfCheck = unitQuestions[index % unitQuestions.length];
   const key = `${unit.id}-${index}`;
   const completed = unit.lessons.filter((_, i) => done.includes(`${unit.id}-${i}`)).length;
   const hasTopics = "topics" in lesson;
@@ -46,6 +57,7 @@ export default function UnitPage() {
         <h3>Example</h3><p>{lesson.example}</p>
         <h3>Quick check</h3><div className="notice"><strong>Pause and think:</strong> {lesson.check}</div>
         {hasPractice && <><h3>Try it yourself</h3><p className="subtitle" style={{ fontSize: 12, marginBottom: 11 }}>Pehle khud socho; hint tab kholen jab zaroorat ho. पहले खुद सोचें; ज़रूरत हो तो संकेत खोलें।</p><div className="practice-list">{lesson.practice.map((item, i) => <div className="practice-card" key={item.prompt}><div className="practice-number">0{i + 1}</div><div className="practice-content"><strong>{item.prompt}</strong><details><summary>Show a hint</summary><p>{item.hint}</p></details></div></div>)}</div></>}
+        {selfCheck && <section className="card" aria-labelledby="lesson-self-check" style={{ marginTop: 22, padding: 16 }}><div className="eyebrow">ONE-MINUTE PRACTICE · UNIT {unit.id}</div><h3 id="lesson-self-check" style={{ marginTop: 6 }}>Quick self-check</h3><p style={{ margin: "0 0 10px", fontWeight: 600 }}>{selfCheck.q}</p><p className="subtitle" style={{ fontSize: 12, marginBottom: 10 }}>Pehle yaad se jawab socho, phir option chuno. पहले याद से उत्तर सोचें, फिर विकल्प चुनें।</p><div>{selfCheck.options.map((option, i) => <button type="button" key={option} className={`quiz-option ${answer === i ? "selected" : ""} ${checked && i === selfCheck.answer ? "correct" : ""}`} aria-pressed={answer === i} onClick={() => { setAnswer(i); setChecked(false); }}>{String.fromCharCode(65 + i)}. {option}</button>)}</div>{checked && answer !== null && <p role="status" style={{ fontSize: 12, color: answer === selfCheck.answer ? "var(--green)" : "var(--danger)" }}>{answer === selfCheck.answer ? "Correct — nice work!" : `Not quite. Review this idea: ${selfCheck.options[selfCheck.answer]}.`}</p>}<button type="button" className="button primary" disabled={answer === null} onClick={() => setChecked(true)}>{checked ? "Check again" : "Check my answer"}</button></section>}
         <div className="action-row" style={{ justifyContent: "space-between" }}><button className="button" onClick={() => toggle(key)}>{done.includes(key) ? "✓ Completed · undo" : "Mark lesson complete"}</button><Link className="button primary" href={next}>{nextLabel}</Link></div>
       </article>
     </div>
