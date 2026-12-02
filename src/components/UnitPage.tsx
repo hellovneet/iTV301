@@ -28,7 +28,7 @@ export default function UnitPage() {
     <div className="eyebrow">UNIT 0{unit.id} · {unit.title.toUpperCase()}</div>
     <h1 className="title">{unit.title}</h1>
     <p className="subtitle">{unit.summary}<br/><span className="hindi" style={{ display: "inline-block", marginTop: 7 }}>{unit.hi}</span></p>
-    {[1, 2, 3, 4].includes(unit.id) && <div className="notice" style={{ marginTop: 16 }}><strong>Unit {unit.id} learning path:</strong> {unit.lessons.length} detailed beginner lessons built from the lecture PDFs, with examples and guided practice.</div>}
+    {[1, 2, 3, 4, 5].includes(unit.id) && <div className="notice" style={{ marginTop: 16 }}><strong>Unit {unit.id} learning path:</strong> {unit.lessons.length} detailed beginner lessons built from the lecture PDFs, with examples and guided practice.</div>}
     <div className="section-head"><div><h2>Learn by lesson</h2><p>Start with the idea, see an example, then check your understanding.</p></div><span className="tag orange">{done.includes(key) ? "Lesson complete" : "Beginner friendly"}</span></div>
     <div className="lesson-layout">
       <aside className="card lesson-list">
@@ -37,7 +37,7 @@ export default function UnitPage() {
         <div style={{ padding: "15px 10px 5px" }}><div className="source-heading">UNIT PROGRESS · {completed}/{unit.lessons.length}</div><div className="progress-track" style={{ marginTop: 8 }}><span style={{ width: `${completed / unit.lessons.length * 100}%` }}/></div></div>
       </aside>
       <article className="card lesson-body">
-        <div className="eyebrow">LESSON {String(index + 1).padStart(2, "0")} · {[1, 2, 3, 4].includes(unit.id) ? `UNIT ${unit.id} LECTURE NOTES` : "COURSE LESSON"}</div>
+        <div className="eyebrow">LESSON {String(index + 1).padStart(2, "0")} · {[1, 2, 3, 4, 5].includes(unit.id) ? `UNIT ${unit.id} LECTURE NOTES` : "COURSE LESSON"}</div>
         <h2>{lesson.title}</h2>
         <div className="tag">Learn the idea</div>
         <p>{lesson.en}</p>
@@ -51,3 +51,4 @@ export default function UnitPage() {
     </div>
   </>;
 }
+
