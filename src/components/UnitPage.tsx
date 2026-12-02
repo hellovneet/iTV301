@@ -28,7 +28,7 @@ export default function UnitPage() {
     <div className="eyebrow">UNIT 0{unit.id} · {unit.title.toUpperCase()}</div>
     <h1 className="title">{unit.title}</h1>
     <p className="subtitle">{unit.summary}<br/><span className="hindi" style={{ display: "inline-block", marginTop: 7 }}>{unit.hi}</span></p>
-    {[1, 2].includes(unit.id) && <div className="notice" style={{ marginTop: 16 }}><strong>Unit {unit.id} learning path:</strong> Six detailed beginner lessons built from all six lecture PDFs, with examples and guided practice.</div>}
+    {[1, 2].includes(unit.id) && <div className="notice" style={{ marginTop: 16 }}><strong>Unit {unit.id} learning path:</strong> {unit.lessons.length} detailed beginner lessons built from the lecture PDFs, with examples and guided practice.</div>}
     <div className="section-head"><div><h2>Learn by lesson</h2><p>Start with the idea, see an example, then check your understanding.</p></div><span className="tag orange">{done.includes(key) ? "Lesson complete" : "Beginner friendly"}</span></div>
     <div className="lesson-layout">
       <aside className="card lesson-list">
