@@ -142,3 +142,50 @@ body{font-family:"Segoe UI",Arial,Helvetica,sans-serif;background:radial-gradien
 .desktop-sidebar-toggle:hover{background:rgba(255,255,255,.1)}
 @media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}}
 
+/* Small interaction and accessibility refinements for the dark glass theme. */
+html{color-scheme:dark;scrollbar-color:rgba(214,255,154,.38) rgba(255,255,255,.035);scrollbar-width:thin;scroll-behavior:smooth}
+::selection{background:rgba(198,255,101,.27);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:rgba(255,255,255,.025)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(226,255,188,.42),rgba(198,255,101,.22));border:2px solid #0b0d0b;border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:rgba(198,255,101,.58)}
+:where(a,button,input,select,textarea,summary,[role="button"],[tabindex]):focus-visible{outline:2px solid #d8ff9c;outline-offset:3px;box-shadow:0 0 0 5px rgba(198,255,101,.12)}
+:where(button,a,input,select,textarea){-webkit-tap-highlight-color:transparent}
+button:not(:disabled){transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease,transform .18s ease}
+button:not(:disabled):active,.button:active{transform:translateY(1px) scale(.985)}
+button:disabled,.button[aria-disabled="true"]{cursor:not-allowed;opacity:.48;filter:saturate(.55)}
+.card,.stat-card,.panel,.lesson-card,.side-bottom,.practice-card,.topic-list li{transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+.card:hover,.stat-card:hover,.panel:hover,.lesson-card:hover{border-color:rgba(255,255,255,.22);box-shadow:0 22px 48px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.18)}
+.stat-card:hover{background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.03) 50%,rgba(198,255,101,.035)),rgba(22,24,23,.68)}
+.section-head{gap:12px;flex-wrap:wrap}
+.section-head h2{line-height:1.25}
+.button{min-height:38px;touch-action:manipulation}
+.button.small{min-height:32px}
+.field,.question-search,.sql-editor,.data-editor-row input,.add-data-form input{color-scheme:dark;transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease}
+.field:focus,.question-search:focus,.sql-editor:focus,.data-editor-row input:focus,.add-data-form input:focus{border-color:rgba(198,255,101,.52);outline:0;box-shadow:0 0 0 3px rgba(198,255,101,.1)}
+.field::placeholder,.question-search::placeholder{color:#90918a;opacity:1}
+details.card>summary{color:#e5e5df!important;line-height:1.6}
+details.card>summary::marker{color:#c6ff65}
+.notice{border-radius:15px;box-shadow:inset 0 1px rgba(255,255,255,.08)}
+.example,.r-code-block,.sql-editor{tab-size:2}
+.progress-track{box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.topbar{padding-top:env(safe-area-inset-top);min-height:62px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sidebar,.topbar,.button,.card,.stat-card,.panel,.unit-card,.lesson-card{background-color:rgba(20,22,20,.96)}}
+@media(max-width:680px){
+  .topbar{min-height:56px;height:auto;padding:8px 14px}
+  .crumb{max-width:calc(100vw - 122px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .content{padding-top:22px}
+  .stat-grid{gap:9px}
+  .stat-card{padding:13px;border-radius:17px}
+  .unit-card{padding:14px;border-radius:18px}
+  .card,.panel,.lesson-card{border-radius:18px}
+  .section-head{align-items:flex-start}
+  .button{min-height:42px}
+  .footer{padding-bottom:calc(17px + env(safe-area-inset-bottom))}
+  .sidebar{padding-top:calc(23px + env(safe-area-inset-top));padding-bottom:calc(15px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
