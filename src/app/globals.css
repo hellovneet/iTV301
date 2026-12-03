@@ -219,10 +219,10 @@ details.card>summary::marker{color:#c6ff65}
   .model-heading-row{align-items:flex-start;flex-direction:column;gap:10px}
   .model-heading-row h2{font-size:16px}
   .model-controls{width:100%;justify-content:flex-end}
-  .model-stage{height:300px;margin-top:2px}
+  .model-stage{height:340px;margin-top:2px}
   .model-table{left:0!important;top:7%!important;width:47%;min-height:0;padding:9px 9px 8px}
   .model-table.course{left:auto!important;right:0;top:7%!important}
-  .model-table.enrollment{left:27%!important;top:55%!important;width:46%;transform:translateZ(72px)}
+  .model-table.enrollment{left:27%!important;top:50%!important;width:46%;transform:translateZ(72px)}
   .model-table-top{gap:5px;padding-bottom:6px;font-size:11px}
   .model-field{min-height:21px;font-size:9px}
   .model-links{transform:translateZ(-28px) scaleY(.88)}
