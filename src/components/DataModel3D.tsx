@@ -86,4 +86,3 @@ export function DataModel3D() {
     </section>
   );
 }
-

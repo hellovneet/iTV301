@@ -257,3 +257,48 @@ details.card>summary::marker{color:#c6ff65}
 }
 @media(prefers-reduced-motion:reduce){.model-table{animation:none}}
 
+/* A shared 3D depth system across every course page. */
+.main{position:relative;isolation:isolate;perspective:1600px;perspective-origin:50% 0}
+.main:before{content:"";position:absolute;z-index:-1;left:4%;right:3%;bottom:-100px;height:360px;transform:perspective(620px) rotateX(62deg);transform-origin:center bottom;background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(198,255,101,.09) 32px 33px),repeating-linear-gradient(90deg,transparent 0 48px,rgba(198,255,101,.075) 49px 50px);mask-image:linear-gradient(to top,transparent 2%,#000 32%,transparent 100%);opacity:.46;pointer-events:none}
+.content{position:relative;transform-style:preserve-3d}
+.topbar{transform:translateZ(18px);box-shadow:0 12px 30px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.13);backface-visibility:hidden}
+.sidebar{perspective:1000px;box-shadow:14px 0 44px rgba(0,0,0,.32),inset -1px 0 rgba(255,255,255,.12)}
+.brand{transform-style:preserve-3d}.site-logo,.brand-icon{filter:drop-shadow(0 7px 12px rgba(0,0,0,.4)) drop-shadow(0 0 10px rgba(198,255,101,.12))}
+.navlink{transform-style:preserve-3d;box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.navlink .navicon{transform:translateZ(5px)}
+.navlink:hover{transform:perspective(600px) translateY(-2px) translateZ(7px) rotateX(1deg)}
+.navlink.active{transform:perspective(600px) translateZ(10px) rotateX(1deg);box-shadow:0 11px 20px rgba(0,0,0,.22),0 0 20px rgba(198,255,101,.09),inset 0 1px rgba(255,255,255,.2)}
+.card,.panel,.stat-card,.unit-card,.lesson-card,.side-bottom,.practice-card,.topic-list li,.mission-card,.table-peek,.data-editor-panel,.chart-coach-panel,.er-canvas-panel,.er-tool-card,.r-exercise-card,.schema-card{position:relative;transform-style:preserve-3d;backface-visibility:hidden;border-color:rgba(230,244,220,.17);box-shadow:0 14px 24px rgba(0,0,0,.27),0 3px 0 rgba(255,255,255,.025),inset 0 1px rgba(255,255,255,.2),inset 0 -1px rgba(0,0,0,.16)}
+.card:after,.panel:after,.stat-card:after,.unit-card:after,.lesson-card:after,.practice-card:after,.mission-card:after,.table-peek:after,.data-editor-panel:after,.chart-coach-panel:after,.er-canvas-panel:after,.er-tool-card:after,.r-exercise-card:after,.schema-card:after{content:"";position:absolute;inset:1px;border-radius:inherit;background:linear-gradient(145deg,rgba(255,255,255,.055),transparent 30% 74%,rgba(198,255,101,.025));opacity:.66;pointer-events:none;transform:translateZ(1px)}
+.side-bottom{box-shadow:0 18px 28px rgba(0,0,0,.32),0 3px 0 rgba(198,255,101,.06),inset 0 1px rgba(255,255,255,.2)}
+.unit-card{transform:perspective(1200px) rotateX(0deg) translateZ(0);transition:transform .32s cubic-bezier(.2,.7,.2,1),border-color .25s ease,box-shadow .25s ease}
+.stat-card{transform:perspective(1200px) translateZ(5px)}
+.unit-number{transform:translateZ(14px);box-shadow:0 8px 13px rgba(0,0,0,.29),inset 0 1px rgba(255,255,255,.22)}
+.stat-value,.unit-card h3,.card h2,.card h3,.panel h2{transform:translateZ(4px)}
+.button{transform:perspective(700px) translateZ(4px);box-shadow:0 7px 14px rgba(0,0,0,.24),0 2px 0 rgba(255,255,255,.06),inset 0 1px rgba(255,255,255,.17);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease}
+.button:hover{transform:perspective(700px) translateY(-2px) translateZ(10px) rotateX(2deg);box-shadow:0 14px 22px rgba(0,0,0,.31),0 0 17px rgba(198,255,101,.08),inset 0 1px rgba(255,255,255,.25)}
+.button:active,.button.primary:active{transform:perspective(700px) translateY(2px) translateZ(0) scale(.985);box-shadow:0 2px 5px rgba(0,0,0,.24),inset 0 2px 5px rgba(0,0,0,.14)}
+.button.primary{box-shadow:0 9px 17px rgba(0,0,0,.28),0 3px 0 rgba(198,255,101,.18),inset 0 1px rgba(255,255,255,.75),inset 0 -2px rgba(69,91,33,.13)}
+.tag,.tag.orange{box-shadow:0 4px 9px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.15);transform:translateZ(5px)}
+.field,.question-search,.sql-editor,.quiz-option,.r-answer-option,.data-editor-row input,.add-data-form input{box-shadow:inset 0 3px 9px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.055);transform:translateZ(2px)}
+.progress-track{transform:perspective(400px) rotateX(8deg);box-shadow:inset 0 2px 4px rgba(0,0,0,.45),0 2px 0 rgba(255,255,255,.04)}
+.example,.r-code-block{box-shadow:inset 0 8px 20px rgba(0,0,0,.28),0 5px 12px rgba(0,0,0,.16);transform:translateZ(3px)}
+.lesson-list,.lesson-body{transform-style:preserve-3d}
+.lesson-link{transition:transform .2s ease,background .2s ease,border-color .2s ease;transform:translateZ(0)}
+.lesson-link:hover,.lesson-link.active{transform:translateX(3px) translateZ(7px);box-shadow:0 6px 12px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.12)}
+.notice{box-shadow:0 10px 20px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.14);transform:translateZ(4px)}
+.hero-copy{transform-style:preserve-3d}.hero-copy .title{transform:translateZ(12px);text-shadow:0 8px 22px rgba(0,0,0,.24)}
+@media(hover:hover){
+  .card:hover,.panel:hover,.stat-card:hover,.lesson-card:hover,.practice-card:hover,.mission-card:hover,.table-peek:hover,.data-editor-panel:hover,.chart-coach-panel:hover,.er-canvas-panel:hover,.er-tool-card:hover,.r-exercise-card:hover,.schema-card:hover{transform:perspective(1200px) translateY(-4px) translateZ(10px) rotateX(1.1deg);border-color:rgba(213,255,163,.3);box-shadow:0 24px 38px rgba(0,0,0,.34),0 0 22px rgba(198,255,101,.07),inset 0 1px rgba(255,255,255,.24)}
+  .unit-card:hover{transform:perspective(1200px) translateY(-5px) translateZ(14px) rotateX(1.4deg) rotateY(-.5deg);border-color:rgba(213,255,163,.36);box-shadow:0 28px 43px rgba(0,0,0,.38),0 0 24px rgba(198,255,101,.09),inset 0 1px rgba(255,255,255,.24)}
+}
+@media(max-width:680px){
+  .main:before{left:0;right:0;bottom:-35px;height:220px;opacity:.32}
+  .card,.panel,.stat-card,.unit-card,.lesson-card,.side-bottom,.practice-card,.topic-list li,.mission-card,.table-peek,.data-editor-panel,.chart-coach-panel,.er-canvas-panel,.er-tool-card,.r-exercise-card,.schema-card{box-shadow:0 10px 19px rgba(0,0,0,.26),0 2px 0 rgba(255,255,255,.025),inset 0 1px rgba(255,255,255,.17)}
+  .unit-number{transform:translateZ(8px)}
+  .button:hover{transform:perspective(700px) translateY(-1px) translateZ(5px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .unit-card,.button,.lesson-link{transition:none}
+  .unit-card:hover,.card:hover,.panel:hover,.stat-card:hover,.lesson-card:hover,.button:hover{transform:none}
+}
