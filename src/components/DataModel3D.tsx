@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 
 const tables = [
   { name: "Student", x: "4%", y: "14%", color: "student", key: "student_id", fields: ["name", "email"] },
@@ -9,13 +9,41 @@ const tables = [
 ];
 
 export function DataModel3D() {
-  const [rotation, setRotation] = useState({ x: -10, y: 18 });
+  const [rotation, setRotation] = useState({ x: -15, y: 22 });
+  const [dragging, setDragging] = useState(false);
+  const dragStart = useRef<{ id: number; x: number; y: number; rotationX: number; rotationY: number } | null>(null);
+
+  function clamp(value: number, min: number, max: number) {
+    return Math.max(min, Math.min(max, value));
+  }
 
   function rotate(x: number, y: number) {
     setRotation((current) => ({
-      x: Math.max(-25, Math.min(25, current.x + x)),
-      y: Math.max(-35, Math.min(35, current.y + y)),
+      x: clamp(current.x + x, -38, 38),
+      y: clamp(current.y + y, -58, 58),
     }));
+  }
+
+  function beginDrag(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if ((event.target as HTMLElement).closest("button")) return;
+    dragStart.current = { id: event.pointerId, x: event.clientX, y: event.clientY, rotationX: rotation.x, rotationY: rotation.y };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setDragging(true);
+  }
+
+  function moveDrag(event: PointerEvent<HTMLDivElement>) {
+    const start = dragStart.current;
+    if (!start || start.id !== event.pointerId) return;
+    setRotation({
+      x: clamp(start.rotationX - (event.clientY - start.y) * 0.28, -38, 38),
+      y: clamp(start.rotationY + (event.clientX - start.x) * 0.34, -58, 58),
+    });
+  }
+
+  function endDrag() {
+    dragStart.current = null;
+    setDragging(false);
   }
 
   return (
@@ -26,14 +54,14 @@ export function DataModel3D() {
           <h2 id="model-heading">See how tables connect</h2>
         </div>
         <div className="model-controls" aria-label="3D model controls">
-          <button type="button" aria-label="Tilt model up" onClick={() => rotate(-7, 0)}>↑</button>
-          <button type="button" aria-label="Rotate model left" onClick={() => rotate(0, -9)}>←</button>
-          <button type="button" aria-label="Reset model view" onClick={() => setRotation({ x: -10, y: 18 })}>Reset</button>
-          <button type="button" aria-label="Rotate model right" onClick={() => rotate(0, 9)}>→</button>
-          <button type="button" aria-label="Tilt model down" onClick={() => rotate(7, 0)}>↓</button>
+          <button type="button" aria-label="Tilt model up" onClick={() => rotate(-10, 0)}>↑</button>
+          <button type="button" aria-label="Rotate model left" onClick={() => rotate(0, -12)}>←</button>
+          <button type="button" aria-label="Reset model view" onClick={() => setRotation({ x: -15, y: 22 })}>Reset</button>
+          <button type="button" aria-label="Rotate model right" onClick={() => rotate(0, 12)}>→</button>
+          <button type="button" aria-label="Tilt model down" onClick={() => rotate(10, 0)}>↓</button>
         </div>
       </div>
-      <div className="model-stage" aria-label="Interactive student, enrollment and course database model">
+      <div className={`model-stage ${dragging ? "is-dragging" : ""}`} role="group" aria-label="Interactive student, enrollment and course database model. Drag to rotate or use the arrow controls." onPointerDown={beginDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}>
         <div className="model-world" style={{ transform: `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)` }}>
           <svg className="model-links" viewBox="0 0 700 320" aria-hidden="true">
             <path d="M120 108 C208 112 238 220 350 220" />

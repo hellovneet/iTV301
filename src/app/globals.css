@@ -230,3 +230,30 @@ details.card>summary::marker{color:#c6ff65}
 }
 @media(prefers-reduced-motion:reduce){.model-world,.model-table{transition:none}}
 
+/* More dimensional glass geometry and direct pointer interaction. */
+.model-stage{perspective:760px;perspective-origin:50% 43%;cursor:grab;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse at 50% 34%,rgba(198,255,101,.12),transparent 44%)}
+.model-stage.is-dragging{cursor:grabbing}
+.model-stage:before{content:"";position:absolute;z-index:0;left:8%;right:8%;bottom:-8%;height:58%;transform:rotateX(67deg);transform-origin:bottom;border:1px solid rgba(198,255,101,.12);border-radius:50%;background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(198,255,101,.09) 24px 25px),repeating-linear-gradient(90deg,transparent 0 38px,rgba(198,255,101,.07) 39px 40px);mask-image:linear-gradient(0deg,transparent 2%,#000 55%,transparent 100%);pointer-events:none}
+.model-stage:after{content:"";position:absolute;z-index:0;left:50%;top:15%;width:38%;height:54%;transform:translateX(-50%);border-radius:50%;background:rgba(218,255,160,.09);filter:blur(34px);pointer-events:none}
+.model-world{z-index:1}
+.model-table{transform-style:preserve-3d;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.065) 28%,rgba(255,255,255,.025) 62%,rgba(198,255,101,.09)),rgba(12,16,13,.72);box-shadow:0 24px 38px rgba(0,0,0,.37),0 5px 9px rgba(0,0,0,.26),inset 0 1px rgba(255,255,255,.34),inset 1px 0 rgba(255,255,255,.14),inset 0 -1px rgba(255,255,255,.08);animation:model-float 6s ease-in-out infinite}
+.model-table:before{content:"";position:absolute;z-index:-1;inset:0;border:1px solid rgba(198,255,101,.2);border-radius:inherit;background:linear-gradient(150deg,rgba(67,78,55,.92),rgba(15,19,15,.98) 65%);box-shadow:0 16px 26px rgba(0,0,0,.42);transform:translateZ(-17px) translateY(12px) scale(.985);pointer-events:none}
+.model-table:after{content:"";position:absolute;inset:1px 1px auto;height:35%;border-radius:14px 14px 55% 20%;background:linear-gradient(160deg,rgba(255,255,255,.14),transparent 72%);opacity:.72;pointer-events:none}
+.model-table>*{position:relative;z-index:1}
+.model-table.student{transform:translateZ(48px);animation-delay:-1.2s}.model-table.enrollment{transform:translateZ(112px);animation-delay:-3.2s}.model-table.course{transform:translateZ(48px);animation-delay:-2.1s}
+.model-table:hover{translate:0 -5px;border-color:rgba(218,255,160,.62);box-shadow:0 30px 48px rgba(0,0,0,.43),0 0 27px rgba(198,255,101,.14),inset 0 1px rgba(255,255,255,.38),inset 1px 0 rgba(255,255,255,.16)}
+.model-links path{stroke-width:2.5;stroke-dasharray:9 7;filter:drop-shadow(0 0 7px rgba(198,255,101,.45))}
+.model-links circle{stroke-width:10;filter:drop-shadow(0 0 9px rgba(198,255,101,.48))}
+.model-table-icon{box-shadow:inset 0 1px rgba(255,255,255,.24),0 0 12px color-mix(in srgb,var(--table-accent),transparent 80%)}
+.model-controls button{box-shadow:inset 0 1px rgba(255,255,255,.1),0 5px 14px rgba(0,0,0,.22);touch-action:manipulation}
+.model-controls button:active{transform:translateY(1px) scale(.96)}
+.model-caption{padding-top:2px}
+@keyframes model-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@media(max-width:680px){
+  .model-stage{height:350px;perspective:620px;perspective-origin:50% 47%}
+  .model-table.student,.model-table.course{transform:translateZ(36px)}
+  .model-table.enrollment{transform:translateZ(78px)}
+  .model-table:before{transform:translateZ(-12px) translateY(9px) scale(.985)}
+}
+@media(prefers-reduced-motion:reduce){.model-table{animation:none}}
+
