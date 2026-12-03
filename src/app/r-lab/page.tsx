@@ -50,7 +50,7 @@ export default function RLab() {
     <div className="eyebrow">UNIT 5 · R READING WORKSHOP</div>
     <h1 className="title">R guided lab</h1>
     <p className="subtitle">Read a short R example, predict what it means, then check your understanding. छोटे code को पढ़ें, उसका अनुमान लगाएँ और फिर अपनी समझ जाँचें।</p>
-    <div className="notice r-runtime-note"><strong>No R engine is connected.</strong> These examples are not executed or simulated by this page. The prediction is a teaching reference; run the code in R or RStudio for actual output. Your multiple-choice answer is checked locally in this browser.</div>
+    <div className="notice r-runtime-note"><strong>No R engine is connected.</strong> These examples are not executed or simulated by this page. The prediction is a teaching reference; run the code in RStudio or the R console for actual output. Your multiple-choice answer is checked locally in this browser.</div>
     <div className="r-lab-progress"><div><span className="tag">PRACTICE PATH</span><strong>{completed.length} <small>/ {exercises.length} checked</small></strong></div><div className="progress-track"><span style={{ width: (completed.length / exercises.length * 100) + "%" }}/></div></div>
     <div className="r-exercise-layout">
       <nav className="r-exercise-nav" aria-label="R practice exercises">
@@ -69,7 +69,7 @@ export default function RLab() {
           })}
         </div></fieldset>
         <div className="r-exercise-actions"><button className="button primary" disabled={choice === null} onClick={checkAnswer}>{checked ? (choice === exercise.answer ? "✓ Correct" : "Check again") : "Check my prediction"}</button><button className="button" onClick={() => selectExercise((index + 1) % exercises.length)}>{index === exercises.length - 1 ? "Restart path →" : "Next exercise →"}</button></div>
-        {checked && <div className={"r-feedback " + (choice === exercise.answer ? "r-feedback-correct" : "r-feedback-try")} role="status"><strong>{choice === exercise.answer ? "Good reading." : "Not quite—read the example once more."}</strong><div className="r-predicted-output"><span>Expected result · reference only</span><code>{exercise.prediction}</code></div><p>{exercise.hindi}</p></div>}
+        {checked && <div className={"r-feedback " + (choice === exercise.answer ? "r-feedback-correct" : "r-feedback-try")} role="status"><strong>{choice === exercise.answer ? "Good reading." : "Not quite. Read the example once more."}</strong><div className="r-predicted-output"><span>Expected result · reference only</span><code>{exercise.prediction}</code></div><p>{exercise.hindi}</p></div>}
       </section>
     </div>
     <div className="section-head"><div><h2>Want to run the code for real?</h2><p>Use an R installation; this guided lab intentionally does not claim to execute it.</p></div></div>
@@ -80,3 +80,4 @@ export default function RLab() {
     </div>
   </>;
 }
+
