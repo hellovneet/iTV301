@@ -189,3 +189,44 @@ details.card>summary::marker{color:#c6ff65}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+/* Interactive 3D database model on the course home page. */
+.model-showcase{width:min(900px,100%);min-height:0;margin:5px auto 0;padding:19px 22px 14px;border-radius:25px;text-align:left;overflow:hidden;isolation:isolate}
+.model-showcase:before,.model-showcase:after{display:none}
+.model-heading-row{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.model-heading-row h2{margin:5px 0 0;color:#f4f5ef;font:600 18px/1.25 "Segoe UI",Arial,sans-serif;letter-spacing:-.3px}
+.model-controls{display:flex;align-items:center;gap:5px}
+.model-controls button{display:grid;place-items:center;min-width:34px;height:32px;padding:0 8px;border:1px solid rgba(255,255,255,.13);border-radius:10px;background:rgba(255,255,255,.045);color:#e7ebdf;font-size:15px;cursor:pointer}
+.model-controls button:hover{border-color:rgba(198,255,101,.4);background:rgba(198,255,101,.09);color:#e1ffb0}
+.model-controls button:nth-child(3){min-width:48px;font-size:10px}
+.model-stage{position:relative;height:310px;margin-top:5px;perspective:1050px;perspective-origin:50% 46%;overflow:hidden;touch-action:pan-y}
+.model-world{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 48%;transition:transform .55s cubic-bezier(.2,.75,.2,1)}
+.model-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:translateZ(-28px);pointer-events:none}
+.model-links path{fill:none;stroke:rgba(198,255,101,.62);stroke-width:2;stroke-dasharray:7 7;filter:drop-shadow(0 0 5px rgba(198,255,101,.26))}
+.model-links circle{fill:#d8ff9c;stroke:rgba(198,255,101,.25);stroke-width:8;paint-order:stroke fill}
+.model-table{position:absolute;width:200px;min-height:143px;padding:10px 12px 9px;border:1px solid rgba(234,245,219,.25);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.115),rgba(255,255,255,.035) 46%,rgba(198,255,101,.065)),rgba(13,17,15,.87);box-shadow:0 16px 30px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.23),inset 0 -1px rgba(255,255,255,.06);backdrop-filter:blur(16px) saturate(145%);-webkit-backdrop-filter:blur(16px) saturate(145%);transform:translateZ(34px);transition:box-shadow .25s ease,border-color .25s ease}
+.model-table:hover{border-color:rgba(198,255,101,.44);box-shadow:0 21px 38px rgba(0,0,0,.4),0 0 23px rgba(198,255,101,.1),inset 0 1px rgba(255,255,255,.25)}
+.model-table.student{--table-accent:#d8ff9c}.model-table.enrollment{--table-accent:#c6ff65;transform:translateZ(72px)}.model-table.course{--table-accent:#f0ffd7;transform:translateZ(34px)}
+.model-table-top{display:flex;align-items:center;gap:7px;padding-bottom:8px;margin-bottom:5px;border-bottom:1px solid rgba(255,255,255,.12);color:#f5f7ef;font-size:12px}
+.model-table-icon{display:grid;place-items:center;width:23px;height:23px;border:1px solid color-mix(in srgb,var(--table-accent),transparent 62%);border-radius:7px;background:color-mix(in srgb,var(--table-accent),transparent 92%);color:var(--table-accent);font-size:12px}
+.model-row-count{margin-left:auto;color:#8c9187;font-size:8px;letter-spacing:.1em}
+.model-field{display:flex;align-items:center;gap:7px;min-height:23px;color:#c3c9bc;font:10px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace}
+.model-field>span{width:11px;color:#82877c;text-align:center}.model-field small{margin-left:auto;color:#a2aa97;font:700 8px/1 "Segoe UI",Arial,sans-serif;letter-spacing:.08em}
+.model-field.primary-key{color:#f0f4e8}.model-field.primary-key>span{color:var(--table-accent)}.model-field.foreign-key>span{color:#d8ff9c}
+.model-caption{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#a9b1a2;font-size:9px}
+.model-caption>span:first-child{display:flex;align-items:center;gap:7px}.model-legend-dot{width:7px;height:7px;border-radius:50%;background:#c6ff65;box-shadow:0 0 9px rgba(198,255,101,.55)}
+@media(max-width:680px){
+  .model-showcase{padding:16px 13px 12px;border-radius:20px}
+  .model-heading-row{align-items:flex-start;flex-direction:column;gap:10px}
+  .model-heading-row h2{font-size:16px}
+  .model-controls{width:100%;justify-content:flex-end}
+  .model-stage{height:300px;margin-top:2px}
+  .model-table{left:0!important;top:7%!important;width:47%;min-height:0;padding:9px 9px 8px}
+  .model-table.course{left:auto!important;right:0;top:7%!important}
+  .model-table.enrollment{left:27%!important;top:55%!important;width:46%;transform:translateZ(72px)}
+  .model-table-top{gap:5px;padding-bottom:6px;font-size:11px}
+  .model-field{min-height:21px;font-size:9px}
+  .model-links{transform:translateZ(-28px) scaleY(.88)}
+  .model-caption{align-items:flex-start;flex-direction:column;gap:5px;padding:0 2px}
+}
+@media(prefers-reduced-motion:reduce){.model-world,.model-table{transition:none}}
+
