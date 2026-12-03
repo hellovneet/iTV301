@@ -92,7 +92,7 @@ export default function SqlLab() {
   return <>
     <div className="eyebrow">UNIT 3 · SQL SIMULATOR</div>
     <h1 className="title">SQL practice lab</h1>
-    <p className="subtitle">Write SQL against a small connected school database. Run real SQLite queries locally in your browser, inspect each table, and solve short missions—no account or server database needed.</p>
+    <p className="subtitle">Practise SQL on a small school database. Run real SQLite queries locally in your browser, inspect each table, and complete short practice tasks. No account or server database is needed.</p>
 
     <div className="sql-lab-banner card">
       <div><span className="tag">{ready ? "ENGINE READY" : "STARTING ENGINE"}</span><h2>Small database. Real queries.</h2><p>Changes stay in this browser session. Reset any time to restore the sample data.</p></div>
@@ -112,7 +112,8 @@ export default function SqlLab() {
     {results.length > 0 && <div className="sql-result-stack">{results.map((result, index) => <div className="card sql-result" key={`${index}-${result.columns.join("-")}`}><div className="result-heading"><div><strong>Result {results.length > 1 ? index + 1 : ""}</strong><small>{result.values.length} row{result.values.length === 1 ? "" : "s"}</small></div>{index === 0 && duration !== null && <span className="tag">{duration} ms · SQLite</span>}</div><div className="table-scroll"><table className="result-table"><thead><tr>{result.columns.map((column) => <th key={column}>{column}</th>)}</tr></thead><tbody>{result.values.map((row, rowIndex) => <tr key={rowIndex}>{row.map((value, columnIndex) => <td key={columnIndex}>{value === null ? <span className="null-value">NULL</span> : String(value)}</td>)}</tr>)}</tbody></table></div></div>)}</div>}
 
     <div className="section-head"><div><h2>Peek at the tables</h2><p>Get a quick sample before writing a query.</p></div></div>
-    <div className="table-peek-grid">{schema.map((table) => <button key={table.name} className="table-peek" onClick={() => { setSql(`SELECT * FROM ${table.name} LIMIT 10;`); setError(""); setNotice(""); }}><span>▤</span><strong>{table.name}</strong><small>{table.fields}</small><i>Open in editor →</i></button>)}</div>
+    <div className="table-peek-grid">{schema.map((table) => <button key={table.name} className="table-peek" onClick={() => { setSql(`SELECT * FROM ${table.name} LIMIT 10;`); setError(""); setNotice(""); }}><span>▤</span><strong>{table.name}</strong><small>{table.fields}</small><i>Open in editor</i></button>)}</div>
     <p className="sql-lab-footnote">The simulator runs SQLite with a small fictional dataset. Browser refresh restores the starter tables; no queries are sent to a server.</p>
   </>;
 }
+

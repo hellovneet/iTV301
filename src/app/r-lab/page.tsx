@@ -50,7 +50,7 @@ export default function RLab() {
     <div className="eyebrow">UNIT 5 · R READING WORKSHOP</div>
     <h1 className="title">R guided lab</h1>
     <p className="subtitle">Read a short R example, predict what it means, then check your understanding. छोटे code को पढ़ें, उसका अनुमान लगाएँ और फिर अपनी समझ जाँचें।</p>
-    <div className="notice r-runtime-note"><strong>No R engine is connected.</strong> These examples are not executed or simulated by this page. The prediction is a teaching reference; run the code in RStudio or the R console for actual output. Your multiple-choice answer is checked locally in this browser.</div>
+    <div className="notice r-runtime-note"><strong>No R engine is connected.</strong> This page does not execute or simulate these examples. The prediction is a teaching reference; run the code in RStudio or the R console for actual output. Your multiple-choice answer is checked locally in this browser.</div>
     <div className="r-lab-progress"><div><span className="tag">PRACTICE PATH</span><strong>{completed.length} <small>/ {exercises.length} checked</small></strong></div><div className="progress-track"><span style={{ width: (completed.length / exercises.length * 100) + "%" }}/></div></div>
     <div className="r-exercise-layout">
       <nav className="r-exercise-nav" aria-label="R practice exercises">

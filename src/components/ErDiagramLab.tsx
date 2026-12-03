@@ -154,7 +154,7 @@ export default function ErDiagramLab() {
     <p className="subtitle">Build a database model by hand. Add entities, attributes and relationships, then drag the shapes into place. Your work saves in this browser.</p>
     <div className="er-intro card"><div className="er-intro-icon">◇</div><div><span className="tag">DYNAMIC · MANUAL · EDITABLE</span><h2>Plan the data before the tables.</h2><p>Start from a sample, then change it to fit your own scenario. A rectangle is an entity; the diamond is a relationship. PK marks a primary key, FK a foreign key.</p></div><div className="er-counter"><strong>{diagram.entities.length}</strong><small>entities</small><strong>{diagram.relationships.length}</strong><small>relationships · {pkCount} PK fields</small></div></div>
 
-    <div className="section-head"><div><h2>Start from an example</h2><p>Templates are editable starting points—not locked diagrams.</p></div><button className="button small" onClick={() => { setDiagram(fresh()); setSelectedEntity(null); setSelectedRelation(null); setMessage("Course registration sample restored."); }}>Reset sample</button></div>
+    <div className="section-head"><div><h2>Start from an example</h2><p>You can edit each template to fit your example.</p></div><button className="button small" onClick={() => { setDiagram(fresh()); setSelectedEntity(null); setSelectedRelation(null); setMessage("Course registration sample restored."); }}>Reset sample</button></div>
     <div className="er-template-row">{Object.keys(examples).map((name) => <button key={name} className="button small" onClick={() => loadExample(name)}>{name === "Course registration" ? "▤ " : name === "Library" ? "▧ " : "✚ "}{name}</button>)}</div>
 
     <div className="section-head"><div><h2>Diagram canvas</h2><p>Drag an entity to rearrange it. Select any shape to edit or remove it.</p></div><span className="tag">AUTO-SAVED ON THIS DEVICE</span></div>
@@ -203,6 +203,7 @@ export default function ErDiagramLab() {
         {message && <div className="notice er-message" role="status">{message}</div>}
       </aside>
     </div>
-    <div className="notice" style={{ marginTop: 16 }}><strong>Design check:</strong> Every entity should have a useful identifier. A many-to-many relationship often becomes an associative table—try adding an Enrollment entity and splitting M:N into two 1:N connections.</div>
+    <div className="notice" style={{ marginTop: 16 }}><strong>Design check:</strong> Every entity should have a useful identifier. A many-to-many relationship often becomes an associative table. Try adding an Enrollment entity and splitting M:N into two 1:N connections.</div>
   </>;
 }
+
